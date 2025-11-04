@@ -20,6 +20,8 @@ Install it with: pip install rbpe
 
 from typing import Any, Dict, List, Optional
 
+from transformers.tokenization_utils import PreTrainedTokenizer
+
 from ...utils import logging
 
 
@@ -39,7 +41,7 @@ except ImportError:
 VOCAB_FILES_NAMES = {"vocab_file": "tokenizer.json"}
 
 
-class RBPETokenizer:
+class RBPETokenizer(PreTrainedTokenizer):
     """
     R-BPE (Reusable BPE) Tokenizer for adapting existing BPE tokenizers to better support target languages.
 
